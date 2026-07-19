@@ -1,0 +1,50 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+
+  body {
+    @apply bg-quest-gradient text-white font-body antialiased;
+    background-attachment: fixed;
+  }
+
+  ::selection {
+    @apply bg-ember-gold/40;
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: rgba(0, 0, 0, 0.2);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgba(212, 162, 76, 0.4);
+    border-radius: 8px;
+  }
+}
+
+@layer components {
+  .quest-panel {
+    @apply bg-void-purple/60 border border-ember-gold/25 rounded-2xl backdrop-blur-sm shadow-xl;
+  }
+
+  .quest-btn {
+    @apply font-display tracking-wide uppercase text-sm px-6 py-3 rounded-lg
+      bg-gradient-to-b from-ember-gold to-[#b3853a] text-void-deep font-bold
+      shadow-ember transition-transform duration-150 hover:scale-[1.03] active:scale-[0.98]
+      disabled:opacity-40 disabled:hover:scale-100 disabled:cursor-not-allowed;
+  }
+
+  .quest-btn-ghost {
+    @apply font-display tracking-wide uppercase text-sm px-6 py-3 rounded-lg
+      border border-ember-gold/50 text-ember-gold bg-transparent
+      transition-transform duration-150 hover:scale-[1.03] hover:bg-ember-gold/10 active:scale-[0.98];
+  }
+}

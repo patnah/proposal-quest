@@ -1,0 +1,39 @@
+rules_version = '2';
+
+// Paste this into Firebase Console → Firestore Database → Rules.
+// No auth is used (open classroom tool), so writes are scoped by field-shape
+// validation instead of by user identity — this keeps the collection from
+// accepting arbitrary junk documents, but is not a substitute for real auth.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isStageProgress(sp) {
+      return sp.keys().hasAll(['score', 'complete', 'timeSpentSec', 'neededReserve', 'questionsAnswered'])
+        && sp.score is int && sp.score >= 0
+        && sp.complete is bool
+        && sp.timeSpentSec is int
+        && sp.neededReserve is bool
+        && sp.questionsAnswered is int;
+    }
+
+    function isValidStudentDoc(doc) {
+      return doc.keys().hasAll(['riderName', 'house', 'avatar', 'startedAt', 'stageProgress', 'currentStage', 'totalScore', 'lastActiveAt'])
+        && doc.riderName is string && doc.riderName.size() <= 20
+        && doc.house in ['stone', 'tide', 'storm', 'flame']
+        && doc.avatar in ['male', 'female']
+        && doc.currentStage is int && doc.currentStage >= 1 && doc.currentStage <= 6
+        && doc.totalScore is int && doc.totalScore >= 0
+        && isStageProgress(doc.stageProgress.stage1)
+        && isStageProgress(doc.stageProgress.stage2)
+        && isStageProgress(doc.stageProgress.stage3)
+        && isStageProgress(doc.stageProgress.stage4)
+        && isStageProgress(doc.stageProgress.stage5);
+    }
+
+    match /students/{studentId} {
+      allow read: if true;
+      allow create, update: if isValidStudentDoc(request.resource.data);
+      allow delete: if false;
+    }
+  }
+}
