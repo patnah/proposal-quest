@@ -45,6 +45,10 @@ The teacher dashboard is gated by a client-side password (`FLD@303`, set in [`sr
 
 ## Deploying to Netlify
 
+Live at **[proposal-quest.netlify.app](https://proposal-quest.netlify.app)**, connected to this repo's `main` branch — every push here triggers an automatic rebuild and deploy.
+
+Setup, for reference (already done for this project):
+
 1. Push this repo to GitHub (or use `netlify deploy --prod` from the CLI directly).
 2. In Netlify: **Add new site → Import from Git**, or link the existing repo.
 3. Build settings are already defined in [`netlify.toml`](netlify.toml) (`npm run build`, publish `dist`, SPA redirect rule so `/dragonpit` doesn't 404 on refresh).
