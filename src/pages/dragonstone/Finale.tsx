@@ -2,8 +2,7 @@ import { useEffect, useMemo } from 'react'
 import { motion } from 'framer-motion'
 import QuestBackground from '../../components/QuestBackground'
 import HouseSeal from '../../components/HouseSeal'
-import RiderAvatar from '../../components/RiderAvatar'
-import DragonGlyph from '../../components/DragonGlyph'
+import DragonFlyover from '../../components/DragonFlyover'
 import { useGameStore } from '../../store/gameStore'
 import { getHouse } from '../../data/houses'
 import { STAGES } from '../../data/questions'
@@ -40,38 +39,31 @@ export default function Finale() {
   return (
     <div className="relative flex min-h-screen flex-col items-center justify-center overflow-hidden px-6 py-16 text-center">
       <QuestBackground />
-
-      <motion.div
-        initial={{ y: 0, opacity: 0, scale: 0.85 }}
-        animate={{ y: -60, opacity: 1, scale: 1 }}
-        transition={{ duration: 1.8, ease: 'easeOut' }}
-        className="relative flex items-center justify-center"
-      >
-        <motion.div
-          animate={{ rotate: [-3, 3, -3] }}
-          transition={{ duration: 2.4, repeat: Infinity, ease: 'easeInOut' }}
-        >
-          <DragonGlyph size={180} />
-        </motion.div>
-        <div className="absolute -bottom-6 scale-75">
-          <RiderAvatar avatar={avatar} size={120} />
-        </div>
-      </motion.div>
+      <DragonFlyover avatar={avatar} />
 
       <motion.h1
+        initial={{ opacity: 0, scale: 0.6 }}
+        animate={{ opacity: 1, scale: 1 }}
+        transition={{ delay: 1.4, duration: 0.7, ease: 'easeOut' }}
+        className="relative z-10 font-display text-4xl font-bold tracking-wide text-ember-gold drop-shadow-[0_0_30px_rgba(212,162,76,0.6)] sm:text-6xl"
+      >
+        CONGRATULATIONS!
+      </motion.h1>
+
+      <motion.p
         initial={{ opacity: 0, y: 12 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 1, duration: 0.6 }}
-        className="mt-4 font-display text-3xl font-bold text-ember-gold sm:text-5xl"
+        transition={{ delay: 1.9, duration: 0.6 }}
+        className="relative z-10 mt-3 font-rune text-lg text-white/80 sm:text-xl"
       >
         The Sky Is Yours!
-      </motion.h1>
+      </motion.p>
 
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 1.3, duration: 0.6 }}
-        className="quest-panel mt-8 w-full max-w-md p-8"
+        transition={{ delay: 2.3, duration: 0.6 }}
+        className="quest-panel relative z-10 mt-8 w-full max-w-md p-8"
       >
         <div className="flex items-center justify-center gap-3">
           {houseData && <HouseSeal house={houseData.id} size={48} />}
@@ -118,8 +110,8 @@ export default function Finale() {
       <motion.p
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
-        transition={{ delay: 1.8 }}
-        className="mt-6 text-xs text-white/40"
+        transition={{ delay: 2.8 }}
+        className="relative z-10 mt-6 text-xs text-white/40"
       >
         Screenshot this page to save your quest certificate.
       </motion.p>

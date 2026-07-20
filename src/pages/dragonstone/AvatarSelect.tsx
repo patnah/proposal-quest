@@ -5,6 +5,11 @@ import RiderAvatar from '../../components/RiderAvatar'
 import { useGameStore } from '../../store/gameStore'
 import type { Avatar } from '../../types/game'
 
+const AVATAR_LABEL: Record<Avatar, string> = {
+  female: 'Lady',
+  male: 'Lad',
+}
+
 export default function AvatarSelect() {
   const navigate = useNavigate()
   const setAvatar = useGameStore((s) => s.setAvatar)
@@ -37,7 +42,7 @@ export default function AvatarSelect() {
             className="quest-panel flex flex-col items-center gap-3 p-6"
           >
             <RiderAvatar avatar={avatar} size={180} />
-            <p className="font-display text-lg font-bold capitalize text-ember-gold">{avatar} Rider</p>
+            <p className="font-display text-lg font-bold text-ember-gold">{AVATAR_LABEL[avatar]} Rider</p>
           </motion.button>
         ))}
       </div>

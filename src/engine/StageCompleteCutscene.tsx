@@ -1,6 +1,7 @@
 import { useEffect } from 'react'
 import { motion } from 'framer-motion'
 import DragonGlyph from '../components/DragonGlyph'
+import FireballBarrage from './FireballBarrage'
 import type { StageConfig } from '../types/question'
 
 interface Props {
@@ -19,6 +20,7 @@ export default function StageCompleteCutscene({ stage, neededReview, onDone }: P
 
   return (
     <div className="flex flex-col items-center justify-center text-center">
+      <FireballBarrage />
       <div className="relative flex h-40 w-40 items-center justify-center">
         {stage.visualMetaphor === 'cave' && (
           <>
